@@ -46,5 +46,9 @@ First version of the combined Vaadin plugin. It replaces `vaadin-skills`
 
 ### Fixed
 
+- `check-theme-mixing` and `check-aura-usage` didn't recognize a theme
+  imported without a leading path (`@import 'aura/aura.css'`) or through
+  `url()`. `check-theme-mixing` then reported the theme as unknown and missed
+  `LumoUtility` use in Aura applications.
 - The CLI didn't run under Git Bash on Windows, which Claude Code uses for Bash
   commands and hooks.
