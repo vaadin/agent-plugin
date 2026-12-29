@@ -156,6 +156,19 @@ public final class VaadinAgentToolsTest {
                 "LumoUtility is valid under the Lumo theme; should not be flagged");
     }
 
+    static void testDetectsThemeFromCssImportWithoutLeadingPath() {
+        var r = mixing("css-import-bare");
+        checkEquals(List.of("aura"), r.themesLoaded(), "themesLoaded");
+        check(findByCode(r.findings(), "LUMO_UTILITY_WITHOUT_LUMO_THEME") != null,
+                "expected LUMO_UTILITY_WITHOUT_LUMO_THEME finding");
+    }
+
+    static void testDetectsThemesFromCssImportUrl() {
+        var r = mixing("css-import-url");
+        checkEquals(List.of("aura", "lumo"), r.themesLoaded(), "themesLoaded");
+        check(findByCode(r.findings(), "MULTIPLE_BASE_THEMES") != null, "expected MULTIPLE_BASE_THEMES finding");
+    }
+
     static void testNoOpWhenThemeIndeterminate() {
         var r = mixing("indeterminate");
         check(r.ok(), "expected ok=true (correctness out of scope here)");

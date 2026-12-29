@@ -1213,9 +1213,13 @@ public final class VaadinAgentTools {
         // LumoUtility emits Lumo-specific utility class names (e.g.
         // LumoUtility.Margin.MEDIUM) that the Aura theme does not define.
         static final Pattern JAVA_LUMO_UTILITY = Pattern.compile("(?<![A-Za-z0-9_])LumoUtility(?![A-Za-z0-9_])");
-        // @import '.../aura/aura.css' or "lumo/lumo.css"
-        static final Pattern CSS_IMPORT_AURA = Pattern.compile("@import\\s+[\"'][^\"']*/aura/aura\\.css[\"']");
-        static final Pattern CSS_IMPORT_LUMO = Pattern.compile("@import\\s+[\"'][^\"']*/lumo/lumo\\.css[\"']");
+        // @import 'aura/aura.css', "./lumo/lumo.css", '@vaadin/aura/aura.css' or
+        // url(aura/aura.css). The optional path prefix must end in a slash, so it
+        // matches a path without matching a different file (e.g. myaura/aura.css).
+        static final Pattern CSS_IMPORT_AURA = Pattern.compile(
+                "@import\\s+(?:url\\(\\s*[\"']?|[\"'])(?:[^\"')\\s]*/)?aura/aura\\.css");
+        static final Pattern CSS_IMPORT_LUMO = Pattern.compile(
+                "@import\\s+(?:url\\(\\s*[\"']?|[\"'])(?:[^\"')\\s]*/)?lumo/lumo\\.css");
         // Custom-property prefixes
         static final Pattern AURA_TOKEN = Pattern.compile("--aura-[\\w-]+");
         static final Pattern LUMO_TOKEN = Pattern.compile("--lumo-[\\w-]+");
