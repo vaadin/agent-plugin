@@ -169,6 +169,12 @@ public final class VaadinAgentToolsTest {
         check(findByCode(r.findings(), "MULTIPLE_BASE_THEMES") != null, "expected MULTIPLE_BASE_THEMES finding");
     }
 
+    static void testIgnoresCssImportOfLookalikeFiles() {
+        var r = mixing("css-import-lookalike");
+        check(r.themesLoaded().isEmpty(), "themesLoaded = %s, want empty", r.themesLoaded());
+        check(findByCode(r.findings(), "THEME_INDETERMINATE") != null, "expected THEME_INDETERMINATE finding");
+    }
+
     static void testNoOpWhenThemeIndeterminate() {
         var r = mixing("indeterminate");
         check(r.ok(), "expected ok=true (correctness out of scope here)");
